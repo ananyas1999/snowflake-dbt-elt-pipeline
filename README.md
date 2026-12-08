@@ -1,6 +1,6 @@
 # Snowflake ELT Pipeline with dbt-
 
-## Architecture Overview
+## Architecture Overvie
 
 ![Pipeline Architecture](architecture.png)
 
