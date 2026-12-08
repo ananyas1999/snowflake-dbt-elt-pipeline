@@ -4,7 +4,7 @@
 
 ![Pipeline Architecture](architecture.png)
 
-This project simulates a Change Data Capture (CDC) pipeline using
+This project simulates a Change Data Capture (CDC) pipeline usin
 Jupyter for data generation, AWS S3 as the landing zone,
 Snowflake as the data warehouse, and dbt for transformation.
 
