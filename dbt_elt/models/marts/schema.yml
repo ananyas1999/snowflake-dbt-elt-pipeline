@@ -2,14 +2,31 @@ version: 2
 
 models:
   - name: orders
+    description: Incremental order records built from staging, keyed by order.
     columns:
       - name: ORDER_ID
+        description: Unique identifier for the order.
         tests:
           - unique
           - not_null
 
   - name: fct_orders
+    description: Daily order summary with order counts, revenue, and units.
     columns:
       - name: ORDER_DATE
+        description: Date the orders were placed.
+        tests:
+          - unique
+          - not_null
+      - name: TOTAL_ORDERS
+        description: Number of orders placed on the date.
+        tests:
+          - not_null
+      - name: TOTAL_REVENUE
+        description: Sum of order amounts for the date.
+        tests:
+          - not_null
+      - name: TOTAL_UNITS
+        description: Sum of ordered quantities for the date.
         tests:
           - not_null
