@@ -49,20 +49,22 @@ Analytics mart:
 - `dbt_elt/` - dbt project, including models, macros, analyses, seeds, snapshots, and tests
 - `dbt_elt/dbt_project.yml` - dbt project configuration
 - `notebooks/` - notebooks used for data generation and exploration
+- `snowflake_setup/snowflake_setup.sql` - Snowflake DDL for the database, schemas, CSV file format, S3 stage, and raw `DBT_ELT.STAGING.ORDERS` table
 - `architecture.png` - pipeline architecture diagram
 
 ## How to Run
 
 Prerequisites: a Snowflake account with the raw orders data loaded, dbt installed, and a configured dbt profile for Snowflake.
 
-1. Load raw data into Snowflake.
-2. Change into the dbt project directory:
+1. Run `snowflake_setup/snowflake_setup.sql` in Snowflake to create the database, schemas, file format, stage, and raw orders table. Replace the `your-bucket-name` placeholder in the stage URL with your own S3 bucket first.
+2. Load raw data into Snowflake.
+3. Change into the dbt project directory:
 
    ```bash
    cd dbt_elt
    ```
 
-3. Build and test the models:
+4. Build and test the models:
 
    ```bash
    dbt run
