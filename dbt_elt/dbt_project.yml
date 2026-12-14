@@ -25,12 +25,14 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
-
-# In this example config, we tell dbt to build all models in the example/
-# directory as views. These settings can be overridden in the individual model
-# files using the `{{ config(...) }}` macro.
+#
+# Materializations match the config() blocks in the model files:
+# staging models are views and mart models are tables. The base
+# `orders` model sets its own incremental materialization in
+# models/base/orders.sql.
 models:
   dbt_elt:
-    # Config indicated by + and applies to all files under models/example/
-    example:
+    staging:
       +materialized: view
+    marts:
+      +materialized: table
